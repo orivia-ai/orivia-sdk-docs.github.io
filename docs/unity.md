@@ -171,7 +171,6 @@ void ShowInterstitial()
 | `MaxId` | `string` | AppLovin MAX ad unit ID to use for ad requests |
 | `PriceFloor` | `double` | Price floor for the ad request; `0` if not set |
 | `Name` | `string` | Ad unit name; empty string if not available |
-| `AfterFillBasePriceFloor` | `double?` | Revenue of the fill this after-fill unit follows; `null` for a regular unit |
 
 !!! warning "Important"
     `GetAdUnit` should **NOT** be used when `dataCollectionOnly` is `true`, as the SDK does not update ad units in this mode — it will only return the values returned from init configuration call.
