@@ -171,6 +171,7 @@ void ShowInterstitial()
 | `MaxId` | `string` | AppLovin MAX ad unit ID to use for ad requests |
 | `PriceFloor` | `double` | Price floor for the ad request; `0` if not set |
 | `Name` | `string` | Ad unit name; empty string if not available |
+| `AfterFillBasePriceFloor` | `double?` | Revenue of the fill this after-fill unit follows; `null` for a regular unit |
 
 !!! warning "Important"
     `GetAdUnit` should **NOT** be used when `dataCollectionOnly` is `true`, as the SDK does not update ad units in this mode — it will only return the values returned from init configuration call.
@@ -242,6 +243,22 @@ void ShowRewardedAd()
 !!! warning "Important"
     `GetAdUnit` should **NOT** be used when `dataCollectionOnly` is `true`, as the SDK does not update ad units in this mode — it will only return the values returned from init configuration call.
 
+## Placement Extras
+
+Attaches arbitrary key-value data to an ad type. The extras are sent with the next ad config request, which lets the server take the current placement state into account. Passing `null` clears them.
+
+```csharp
+OriviaSdk.SetPlacementExtras(
+    AdType.Interstitial,
+    new ValueMap.Builder().Put("my_key", "my_value").Build()
+);
+
+// Later, when the state no longer applies:
+OriviaSdk.SetPlacementExtras(AdType.Interstitial, null);
+```
+
+Which keys to send is agreed with Orivia per integration — there is no fixed set. Keeping the value current is the caller's duty: re-send it whenever the state changes.
+
 ## Extra Value
 
 Returns a server-configured string value for the given ad type and key.
@@ -310,6 +327,17 @@ var clientParams = new ValueMap.Builder()
     .Put("nested", nested)
     .Build();
 OriviaSdk.SetClientParams(clientParams);
+```
+
+`ValueMap` also accepts a list of nested maps:
+
+```csharp
+var items = new List<ValueMap>
+{
+    new ValueMap.Builder().Put("id", 1).Build(),
+    new ValueMap.Builder().Put("id", 2).Build()
+};
+var clientParams = new ValueMap.Builder().Put("items", items).Build();
 ```
 
 If the parameters should be passed in the init request, the `SetClientParams` method must be called before invoking the `Init` method.

@@ -123,7 +123,7 @@ OriviaMaxSdk.OnRewardedHidden += (adUnitId, adInfo) =>
 ```
 
 !!! info "Info"
-    `OnInterstitialHidden` / `OnRewardedHidden` are not a 1:1 passthrough of AppLovin MAX's own hidden callback. `OriviaMaxSdk` starts a guard as soon as `ShowInterstitial` / `ShowRewarded` is called; if AppLovin MAX never confirms the ad was dismissed, this event fires on its own after a server-configured delay. Treat it as "this ad is done" rather than a precise timestamp of when it actually closed.
+    `OnInterstitialHidden` / `OnRewardedHidden` are not a 1:1 passthrough of AppLovin MAX's own hidden callback. `OriviaMaxSdk` starts a guard around every show; if AppLovin MAX never confirms the ad was dismissed, this event fires on its own after a server-configured delay. Treat it as "this ad is done" rather than a precise timestamp of when it actually closed. Depending on the server configuration, the guard is armed on show or by [`AppResumed`](#app-resumed).
 
 ## Extra Value
 
@@ -168,6 +168,16 @@ if (OriviaMaxSdk.IsInterstitialReady)
 if (OriviaMaxSdk.IsRewardedReady)
     OriviaMaxSdk.ShowRewarded("placement");
 ```
+
+## App Resumed
+
+Call when the app returns to the foreground after an ad:
+
+```csharp
+OriviaMaxSdk.AppResumed();
+```
+
+This guards against AppLovin MAX never reporting that the ad was dismissed. Wire it to your resume hook — `OnApplicationPause(false)` or `OnApplicationFocus(true)`; when the guard is not enabled for your app, the call does nothing.
 
 ## Data Collection Only Mode
 

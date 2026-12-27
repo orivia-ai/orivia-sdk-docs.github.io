@@ -10,8 +10,8 @@ Add the Orivia specs repository, then the core SDK and AdMob mediation pod, to y
 source 'https://github.com/orivia-ai/orivia-specs.git'
 source 'https://cdn.cocoapods.org/'
 
-pod 'OriviaMonetization', '1.19.0'
-pod 'OriviaMonetizationAdmob', '1.19.0'
+pod 'OriviaMonetization', '1.21.0'
+pod 'OriviaMonetizationAdmob', '1.21.0'
 ```
 
 Run `pod install`.
@@ -232,6 +232,22 @@ func showRewarded(from presenter: UIViewController) {
 
 !!! warning "Important"
     `getAdUnitId` should **NOT** be used when `dataCollectionOnly` is `true`, as the SDK does not update ad units in this mode — it will only return the values returned from init configuration call.
+
+## Placement Extras
+
+Attaches arbitrary key-value data to an ad type. The extras are sent with the next ad config request, which lets the server take the current placement state into account. Passing `nil` clears them.
+
+```swift
+OriviaSdk.shared.setPlacementExtras(
+    adType: .interstitial,
+    extras: ValueMap.Builder().put("my_key", "my_value").build()
+)
+
+// Later, when the state no longer applies:
+OriviaSdk.shared.setPlacementExtras(adType: .interstitial, extras: nil)
+```
+
+Which keys to send is agreed with Orivia per integration — there is no fixed set. Keeping the value current is the caller's duty: re-send it whenever the state changes.
 
 ## Extra Value
 

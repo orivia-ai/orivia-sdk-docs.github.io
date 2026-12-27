@@ -13,8 +13,8 @@ Add the Orivia Maven repository, then the core SDK and MAX mediation module:
     }
 
     dependencies {
-        implementation("ai.orivia:monetization:1.19.0")
-        implementation("ai.orivia:mediation-max:1.19.0")
+        implementation("ai.orivia:monetization:1.21.0")
+        implementation("ai.orivia:mediation-max:1.21.0")
     }
     ```
 
@@ -25,8 +25,8 @@ Add the Orivia Maven repository, then the core SDK and MAX mediation module:
     }
 
     dependencies {
-        implementation "ai.orivia:monetization:1.19.0"
-        implementation "ai.orivia:mediation-max:1.19.0"
+        implementation "ai.orivia:monetization:1.21.0"
+        implementation "ai.orivia:mediation-max:1.21.0"
     }
     ```
 
@@ -469,6 +469,34 @@ Use `OriviaMaxHelper` instance to pick the ad unit id, then call MAX:
 
 !!! warning "Important"
     `getAdUnitId` should **NOT** be used when `dataCollectionOnly` is `true`, as the SDK does not update ad units in this mode — it will only return the values returned from init configuration call.
+
+## Placement Extras
+
+Attaches arbitrary key-value data to an ad type. The extras are sent with the next ad config request, which lets the server take the current placement state into account. Passing `null` clears them.
+
+=== "Kotlin"
+    ```kotlin
+    OriviaSdk.getInstance(context).setPlacementExtras(
+        AdType.INTERSTITIAL,
+        valueMap { put("my_key", "my_value") }
+    )
+
+    // Later, when the state no longer applies:
+    OriviaSdk.getInstance(context).setPlacementExtras(AdType.INTERSTITIAL, null)
+    ```
+
+=== "Java"
+    ```java
+    OriviaSdk.getInstance(context).setPlacementExtras(
+        AdType.INTERSTITIAL,
+        new ValueMap.Builder().put("my_key", "my_value").build()
+    );
+
+    // Later, when the state no longer applies:
+    OriviaSdk.getInstance(context).setPlacementExtras(AdType.INTERSTITIAL, null);
+    ```
+
+Which keys to send is agreed with Orivia per integration — there is no fixed set. Keeping the value current is the caller's duty: re-send it whenever the state changes.
 
 ## Extra Value
 
